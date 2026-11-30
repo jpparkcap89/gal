@@ -179,18 +179,51 @@ function newGame(){
   setupWave();
 }
 
-// Bonus round flight plans, as fractions of the screen. Each group of 8 flies as two mirrored lines of 4.
-const BONUS_PATHS=[
+/* Entry flight paths, as screen fractions, written for a group coming from the left; side +1 mirrors them. */
+const ENTRY={
+  top:   {s:[0.25,-0.03],p:[[0.25,0.42],[0.45,0.62],[0.72,0.5],[0.62,0.32]]},
+  side:  {s:[-0.06,0.62],p:[[0.3,0.58],[0.5,0.46],[0.7,0.36],[0.58,0.24]]},
+  loop:  {s:[0.4,-0.03], p:[[0.4,0.3],[0.15,0.48],[0.35,0.65],[0.6,0.5],[0.45,0.32]]},
+  cross: {s:[-0.06,0.22],p:[[0.5,0.3],[0.85,0.45],[0.6,0.6],[0.3,0.45],[0.45,0.3]]},
+  zigzag:{s:[0.15,-0.03],p:[[0.4,0.15],[0.15,0.28],[0.45,0.4],[0.2,0.52],[0.5,0.42]]},
+  drop:  {s:[0.5,-0.03], p:[[0.5,0.55],[0.3,0.68],[0.15,0.55],[0.3,0.4]]},
+  spiral:{s:[-0.06,0.4], p:[[0.35,0.4],[0.5,0.55],[0.65,0.42],[0.5,0.28],[0.38,0.38],[0.5,0.5]]},
+};
+/* Stages 1, 2, 3 each have their own entry choreography and dive style; then the cycle repeats, faster.
+   groups: [path, side] per group of 8; side 0 = pairs alternate from both sides. */
+const STAGE_PLANS=[
+  {name:'루프 강하',  dive:'loop',   groups:[['top',-1],['top',1],['side',-1],['side',1],['top',0]]},
+  {name:'지그재그',  dive:'zigzag', groups:[['cross',-1],['cross',1],['zigzag',-1],['zigzag',1],['drop',0]]},
+  {name:'선회 습격',  dive:'swoop',  groups:[['spiral',0],['loop',-1],['loop',1],['cross',0],['zigzag',0]]},
+];
+const isBonusStage=n=>n%4===0;
+// which normal-stage plan this is: stage 1,2,3 -> 0,1,2; stage 5,6,7 -> 0,1,2 ...
+const planIndex=()=>(S.stage-1-Math.floor(S.stage/4))%3;
+
+/* Bonus round flight plans. Each group of 8 flies as two mirrored lines of 4; the set changes each bonus round. */
+const BONUS_SETS=[[
   {s:[0.3,-0.03],p:[[0.3,0.35],[0.5,0.5],[0.3,0.62],[0.14,0.45],[0.35,0.3],[0.85,0.2],[1.2,0.15]]},
   {s:[-0.06,0.7],p:[[0.3,0.62],[0.6,0.4],[0.45,0.22],[0.25,0.3],[0.35,0.5],[0.7,0.7],[1.2,0.75]]},
   {s:[0.1,-0.03],p:[[0.2,0.25],[0.7,0.35],[0.75,0.5],[0.25,0.55],[0.3,0.7],[0.8,0.8],[0.8,1.15]]},
   {s:[-0.06,0.3],p:[[0.4,0.3],[0.55,0.42],[0.45,0.55],[0.3,0.45],[0.4,0.33],[0.6,0.25],[1.2,0.1]]},
   {s:[0.45,-0.03],p:[[0.45,0.3],[0.2,0.5],[0.3,0.68],[0.5,0.6],[0.4,0.4],[-0.2,0.35]]},
-];
+],[
+  {s:[-0.06,0.15],p:[[0.3,0.3],[0.6,0.2],[0.8,0.4],[0.5,0.6],[0.2,0.45],[0.4,0.2],[0.7,-0.15]]},
+  {s:[0.2,-0.03],p:[[0.2,0.6],[0.4,0.7],[0.6,0.6],[0.6,0.3],[0.85,0.2],[1.2,0.3]]},
+  {s:[-0.06,0.5],p:[[0.25,0.5],[0.4,0.35],[0.55,0.5],[0.7,0.35],[0.85,0.5],[1.2,0.4]]},
+  {s:[0.35,-0.03],p:[[0.45,0.25],[0.65,0.4],[0.5,0.55],[0.3,0.4],[0.5,0.25],[0.7,0.4],[0.5,0.7],[0.5,1.15]]},
+  {s:[-0.06,0.8],p:[[0.3,0.7],[0.5,0.5],[0.4,0.3],[0.2,0.4],[0.4,0.6],[1.2,0.55]]},
+],[
+  {s:[0.1,-0.03],p:[[0.1,0.5],[0.3,0.7],[0.5,0.5],[0.3,0.3],[0.5,0.15],[0.9,0.2],[1.2,0.3]]},
+  {s:[-0.06,0.35],p:[[0.6,0.35],[0.7,0.5],[0.5,0.6],[0.3,0.5],[0.4,0.35],[0.8,0.25],[1.2,0.2]]},
+  {s:[0.5,-0.03],p:[[0.3,0.2],[0.5,0.38],[0.3,0.56],[0.5,0.72],[0.3,0.9],[0.2,1.15]]},
+  {s:[-0.06,0.6],p:[[0.35,0.65],[0.5,0.45],[0.35,0.25],[0.2,0.35],[0.3,0.5],[0.6,0.4],[1.2,0.3]]},
+  {s:[0.25,-0.03],p:[[0.25,0.4],[0.45,0.55],[0.65,0.4],[0.45,0.25],[0.25,0.4],[0.45,0.7],[0.6,1.15]]},
+]];
 function setupBonus(){
   enemies=[];S.bonus=true;S.bonusHits=0;S.bonusTotal=40;S.perfect=false;
   const types=['scout','lancer','warden','scout','lancer'];
-  BONUS_PATHS.forEach((pat,g)=>{
+  BONUS_SETS[(S.stage/4-1)%BONUS_SETS.length].forEach((pat,g)=>{
     for(let k=0;k<8;k++){
       const mirror=k>=4,idx=k%4,mx=x=>mirror?1-x:x;
       enemies.push({type:types[g],bonus:true,hp:1,state:'wait',row:0,col:0,n:1,
@@ -205,26 +238,23 @@ function setupBonus(){
 }
 
 function setupWave(){
-  if(S.stage%3===0){setupBonus();return;}
+  if(isBonusStage(S.stage)){setupBonus();return;}
   S.bonus=false;
   enemies=[];
   const rows=[{type:'warden',n:4},{type:'lancer',n:8},{type:'lancer',n:8},{type:'scout',n:10},{type:'scout',n:10}];
   rows.forEach((row,ri)=>{for(let c=0;c<row.n;c++)enemies.push({type:row.type,row:ri,col:c,n:row.n,hp:row.type==='warden'?2:1,state:'wait',x:0,y:-40,ang:Math.PI/2,path:[],delay:0,flash:0,fireT:0,shots:0});});
   // entry order: interleave so each group fills a recognizable part of the formation
   const order=[...enemies].sort((a,b)=>((a.row+1)%5)-((b.row+1)%5)||Math.abs(a.col-(a.n-1)/2)-Math.abs(b.col-(b.n-1)/2));
+  const plan=STAGE_PLANS[planIndex()];
   order.forEach((e,i)=>{
-    const g=Math.floor(i/8),k=i%8,side=g%2?1:-1,style=g%4<2?'top':'side';
-    e.delay=1.6+g*1.5+k*0.14;
-    const cx=W/2;
-    if(style==='top'){
-      e.sx=cx-side*90;e.sy=-20;
-      e.path=[{x:cx-side*90,y:H*0.42},{x:cx-side*10,y:H*0.62},{x:cx+side*80,y:H*0.5},{x:cx+side*40,y:H*0.32}];
-    }else{
-      e.sx=side>0?W+20:-20;e.sy=H*0.62;
-      e.path=[{x:cx+side*70,y:H*0.58},{x:cx,y:H*0.46},{x:cx-side*70,y:H*0.36},{x:cx-side*30,y:H*0.24}];
-    }
-    e.path.forEach(p=>{p.x=clamp(p.x,24,W-24);});
+    const g=Math.floor(i/8),k=i%8,[name,side]=plan.groups[g];
+    const alt=side===0,s=alt?(k%2?1:-1):side;
+    e.delay=1.6+g*1.6+(alt?Math.floor(k/2)*0.2:k*0.14);
+    const pat=ENTRY[name],mx=x=>s>0?1-x:x;
+    e.sx=mx(pat.s[0])*W;e.sy=pat.s[1]*H;
+    e.path=pat.p.map(([x,y])=>({x:clamp(mx(x)*W,24,W-24),y:y*H}));
   });
+  S.diveStyle=plan.dive;
   S.banner=2.4;S.diveT=4;
   sfx.stage();
 }
@@ -253,12 +283,21 @@ function steer(e,tx,ty,dt,speed){
 
 function launchDive(e,offset=0,shared=null){
   const side=e.x<W/2?-1:1;
-  const px=player.x;
-  e.state='dive';
-  const base=shared||[
-    {x:e.x+side*28,y:e.y-34},{x:e.x+side*62,y:e.y+8},
-    {x:(e.x+px)/2+rand(-30,30),y:H*0.48},
-    {x:px+rand(-36,36),y:H*0.76},{x:px-side*90,y:H+70}];
+  const px=player.x,style=S.diveStyle||'loop';
+  e.state='dive';e.homeAfter=style==='swoop';
+  let base=shared;
+  if(!base&&style==='zigzag'){ // weave down in sharp switchbacks around the player
+    const w=rand(55,75);
+    base=[{x:e.x+side*24,y:e.y-28},{x:e.x+side*40,y:e.y+30},
+      {x:px-w,y:H*0.36},{x:px+w,y:H*0.48},{x:px-w,y:H*0.6},{x:px+w*0.6,y:H*0.74},{x:px,y:H+70}];
+  }else if(!base&&style==='swoop'){ // wide arc to the far side, a pass at the player, then climb back home
+    base=[{x:e.x+side*26,y:e.y-30},{x:W-e.x,y:H*0.42},{x:px+side*30,y:H*0.72},
+      {x:px-side*80,y:H*0.66},{x:px-side*60,y:H*0.45}];
+  }else if(!base){
+    base=[{x:e.x+side*28,y:e.y-34},{x:e.x+side*62,y:e.y+8},
+      {x:(e.x+px)/2+rand(-30,30),y:H*0.48},
+      {x:px+rand(-36,36),y:H*0.76},{x:px-side*90,y:H+70}];
+  }
   e.path=base.map(p=>({x:clamp(p.x+offset,18,W-18),y:p.y}));
   e.fireT=rand(0.4,0.9);e.shots=S.stage>2?3:2;
   return base;
@@ -266,7 +305,7 @@ function launchDive(e,offset=0,shared=null){
 
 function launchCapture(e){
   const side=e.x<W/2?-1:1,px=clamp(player.x,40,W-40);
-  e.state='dive';e.capDive=true;e.shots=0;
+  e.state='dive';e.capDive=true;e.homeAfter=false;e.shots=0;
   e.path=[{x:clamp(e.x+side*28,18,W-18),y:e.y-34},{x:px,y:H*0.36},{x:px,y:H*0.52}];
 }
 
@@ -353,7 +392,8 @@ function update(dt){
     const dir=(keys.right?1:0)-(keys.left?1:0);
     player.x=clamp(player.x+dir*200*dt,18,W-18-(player.dual?24:0));
     player.inv=Math.max(0,player.inv-dt);player.cool-=dt;
-    const limit=player.dual?3:2;
+    // up to 4 shots on screen (dual fighter: 4 pairs)
+    const limit=player.dual?7:4;
     if((keys.fire||fireReq)&&player.cool<=0&&bullets.length<limit){
       for(const x of shipXs()){bullets.push({x,y:player.y-18});S.shots++;}
       player.cool=0.16;sfx.shoot();fireReq=false;
@@ -401,6 +441,8 @@ function update(dt){
       if(steer(e,p.x,p.y,dt,sp)<22||e.wpT>1.6){e.path.shift();e.wpT=0;}
     }else if(e.state==='dive'&&e.capDive){
       e.capDive=false;e.state='beam';e.beamT=0;sfx.beam();
+    }else if(e.state==='dive'&&e.homeAfter){
+      e.homeAfter=false;e.state='return';
     }else if(e.state==='dive'){
       steer(e,e.x,H+120,dt,sp);
       if(e.y>H+30){e.state='return';e.y=-30;e.x=clamp(e.x,30,W-30);e.ang=Math.PI/2;}
@@ -432,7 +474,7 @@ function update(dt){
   // fighter being pulled up the beam
   if(S.cap){
     const c=S.cap,w=c.w;
-    if(w.dead||!enemies.includes(w))S.cap=null;
+    if(w.dead||!enemies.includes(w)){S.cap=null;if(!player.alive&&player.respawn===Infinity)player.respawn=2.4;}
     else{
       const tx=w.x,ty=w.y-24,dx=tx-c.x,dy=ty-c.y,d=Math.hypot(dx,dy);
       c.ang+=dt*9;
@@ -591,7 +633,8 @@ function draw(){
       text('적은 공격하지 않습니다 · 40기 전부 맞히면 10,000점',W/2,H*0.5+28,{size:15,color:'#dfe6ff',font:'ko'});
     }else{
       text(`STAGE ${S.stage}`,W/2,H*0.5,{size:20,color:'#38c8ff'});
-      text(S.stage===1?'편대가 접근 중입니다':'다음 편대 진입',W/2,H*0.5+28,{size:16,color:'#dfe6ff',font:'ko'});
+      text(`${STAGE_PLANS[planIndex()].name} 편대 접근`,W/2,H*0.5+28,{size:16,color:'#dfe6ff',font:'ko'});
+      if(S.stage%4===3)text('다음은 보너스 라운드',W/2,H*0.5+52,{size:14,color:'#ffd84a',font:'ko'});
     }
     ctx.globalAlpha=1;
   }
@@ -653,7 +696,7 @@ function drawTitle(){
   text('또는 화면을 눌러 시작',W/2,520,{size:15,color:'#dfe6ff',font:'ko'});
   text('지휘기의 견인 광선에 닿으면 전투기를 빼앗깁니다',W/2,548,{size:13,color:'#7b86b3',font:'ko'});
   text('급강하하는 지휘기를 쏘면 구출해서 2대로 싸웁니다',W/2,568,{size:13,color:'#7b86b3',font:'ko'});
-  text('3스테이지마다 보너스 라운드 · 전부 맞히면 10,000점',W/2,588,{size:13,color:'#7b86b3',font:'ko'});
+  text('4스테이지마다 보너스 라운드 · 전부 맞히면 10,000점',W/2,588,{size:13,color:'#7b86b3',font:'ko'});
   text(`HIGH ${String(hi).padStart(6,'0')}`,W/2,620,{size:10,color:'#7b86b3'});
 }
 function drawOver(){
@@ -669,7 +712,8 @@ function drawOver(){
 /* ---------- loop ---------- */
 let last=performance.now();
 function frame(now){
-  const dt=Math.min(1/30,(now-last)/1000);last=now;
+  // the first rAF timestamp can be slightly earlier than `last`; never let time run backwards
+  const dt=Math.max(0,Math.min(1/30,(now-last)/1000));last=Math.max(last,now);
   if(!S.paused)update(dt);
   draw();
   requestAnimationFrame(frame);
