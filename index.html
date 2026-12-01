@@ -45,6 +45,9 @@ body{color:var(--ink);overflow:hidden;font-family:var(--font);-webkit-user-selec
 .bar button:hover{background:#fff;transform:translateY(-1px)}
 .bar button.primary{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(59,99,246,.28)}
 .bar button.primary:hover{background:var(--primary-hover)}
+.bar .gear{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(59,99,246,.18);text-decoration:none;font-size:16px;transition:transform .5s var(--ux-spring)}
+.bar .gear:hover{transform:rotate(90deg)}
+.bar .gear:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .bar button:focus-visible,.pad button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 canvas{display:block;background:var(--screen);border-radius:22px;box-shadow:0 0 0 6px rgba(255,255,255,.85),var(--shadow);touch-action:none}
@@ -130,6 +133,7 @@ canvas{display:block;background:var(--screen);border-radius:22px;box-shadow:0 0 
     <span class="btns">
       <button id="boardBtn" class="primary" type="button" hidden>🏆 순위표</button>
       <button id="muteBtn" type="button" aria-pressed="false">소리 켜짐</button>
+      <a class="gear" href="admin.html" title="관리자" aria-label="관리자 페이지">⚙️</a>
     </span>
   </div>
   <div class="stage" id="wrap"><canvas id="game" aria-label="별빛 요격대 게임 화면"></canvas></div>
