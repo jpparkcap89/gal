@@ -254,6 +254,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 34px}
 </main>
 <footer>© 2026 JP Park · 별빛 요격대 기록 관리 · UI 요소: <a href="https://lucianlabs.dev/uxui-prompt/">Lucian UX/UI Prompt</a> (MIT)</footer>
 
+<script src="wave-loader.js"></script>
 <script>
 const SCORE_API='https://script.google.com/macros/s/AKfycbxEtaSSuxRlisDaaJRzVzXB8X7WgQzkJSTjoJ0KCuy06H6MyXmlj2j_i1CqH1Bcajednw/exec';
 const $=id=>document.getElementById(id);
@@ -289,12 +290,15 @@ function say(text,err){const m=$('adminMsg');m.textContent=text;m.className='msg
     if(!pw.value){fail('비밀번호를 입력해 주세요');return;}
     PW=pw.value;f.classList.remove('is-f');sync();
     go.classList.add('is-busy');go.setAttribute('aria-busy','true');live.textContent='확인하는 중이에요';
+    let job=null;const jt=setTimeout(()=>{job=WaveLoader.show('기록을 불러오는 중','스프레드시트에 연결하고 있어요');},400);
     call('list').then(j=>{
-      if(!j.ok){fail(j.error||'비밀번호가 맞지 않아요');return;}
+      clearTimeout(jt);
+      if(!j.ok){if(job)job.fail();fail(j.error||'비밀번호가 맞지 않아요');return;}
+      if(job)job.done('불러왔어요',`기록 ${(j.records||[]).length}개`);
       go.classList.remove('is-busy');go.removeAttribute('aria-busy');go.classList.add('is-ok');live.textContent='들어왔어요';
       try{sessionStorage.setItem('gal-admin',PW);}catch(_){}
       setTimeout(()=>show(j),rm?200:700);
-    }).catch(()=>fail('서버에 연결하지 못했어요'));
+    }).catch(()=>{clearTimeout(jt);if(job)job.fail();fail('서버에 연결하지 못했어요');});
   });
   try{const s=sessionStorage.getItem('gal-admin');if(s){pw.value=s;sync();form.requestSubmit();}}catch(_){}
 })();
@@ -328,12 +332,14 @@ function render(){
 }
 $('q').addEventListener('input',render);
 $('all').addEventListener('change',e=>{visible().forEach(r=>e.target.checked?selected.add(r.id):selected.delete(r.id));render();});
+const RUN_T={list:['기록을 불러오는 중','스프레드시트에 연결하고 있어요'],delete:['기록을 지우는 중','시트에서 골라 낸 줄을 지우고 있어요'],clear:['전체 기록을 비우는 중','시트를 깨끗하게 정리하고 있어요']};
 function run(op,extra,done){
   say('처리하는 중…');
+  const job=WaveLoader.show(RUN_T[op][0],RUN_T[op][1]);
   return call(op,extra).then(j=>{
-    if(!j.ok){say(j.error||'실패했습니다.',true);if(j.auth===false){try{sessionStorage.removeItem('gal-admin');}catch(_){}location.reload();}return false;}
-    show(j);say(done||'');return true;
-  }).catch(()=>{say('서버에 연결하지 못했습니다.',true);return false;});
+    if(!j.ok){job.fail();say(j.error||'실패했습니다.',true);if(j.auth===false){try{sessionStorage.removeItem('gal-admin');}catch(_){}location.reload();}return false;}
+    job.done('완료했어요',done?done.replace(/^\S+\s/,''):'');show(j);say(done||'');return true;
+  }).catch(()=>{job.fail();say('서버에 연결하지 못했습니다.',true);return false;});
 }
 $('reload').addEventListener('click',()=>run('list',null,'✅ 새로 불러왔습니다.'));
 

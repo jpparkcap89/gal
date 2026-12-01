@@ -184,6 +184,7 @@ canvas{display:block;background:var(--screen);border-radius:22px;box-shadow:0 0 
   </div>
 </div>
 
+<script src="wave-loader.js"></script>
 <script>
 (()=>{
 const W=360,H=640;
@@ -355,7 +356,9 @@ function renderBoard(){
 function openBoard(){
   if(S.mode==='play')S.paused=true;
   keys.left=keys.right=keys.fire=false;
-  boardModal.hidden=false;renderBoard();moveThumb(0,true);loadBoard();$('boardClose').focus();
+  boardModal.hidden=false;renderBoard();moveThumb(0,true);$('boardClose').focus();
+  const job=!BOARD&&window.WaveLoader?WaveLoader.show('순위를 불러오는 중','스프레드시트에 연결하고 있어요'):null;
+  loadBoard().then(()=>{if(job)BOARD?job.done('불러왔어요'):job.fail();});
 }
 function closeBoard(){boardModal.hidden=true;boardBtn.blur();}
 boardBtn.addEventListener('click',openBoard);
@@ -421,14 +424,17 @@ $('entryForm').addEventListener('submit',e=>{
   const msg=$('eMsg');
   myName=name;try{localStorage.setItem('si-ini',name);}catch(err){}
   $('eSave').disabled=true;msg.className='msg';msg.textContent='기록하는 중…';
+  const job=window.WaveLoader?WaveLoader.show('기록을 남기는 중',`${name} · ${S.score.toLocaleString()}점`):null;
   fetch(SCORE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
     body:JSON.stringify({name,score:S.score,stage:S.stage,shots:S.shots,hits:S.hits})})
     .then(r=>r.json()).then(j=>{
       if(!j.ok)throw new Error(j.error||'기록하지 못했습니다.');
       applyBoard(j);
       S.rankMsg=`오늘 ${j.rank.today}위 · 전체 ${j.rank.all}위`;
+      if(job)job.done('기록했어요!',S.rankMsg);
       closeEntry();
     }).catch(err=>{
+      if(job)job.fail();
       msg.className='msg err';msg.textContent=(err&&err.message&&!/fetch|JSON/i.test(err.message))?err.message:'연결에 실패했습니다. 다시 시도해 주세요.';
       $('eSave').disabled=false;
     });
