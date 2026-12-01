@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>별빛 요격대 · 관리자</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ---------- cap89 tokens ---------- */
+:root{
+  color-scheme:light;
+  --ink:#24324a;--muted:#667085;--primary:#3b63f6;--primary-hover:#254ed8;--sky:#38bdf8;--accent:#ffcf70;--secondary:#7fd8c9;--pink:#ff9fb5;
+  --panel:rgba(255,255,255,.72);--panel-line:rgba(255,255,255,.95);--hairline:rgba(36,50,74,.07);
+  --shadow:0 20px 60px rgba(67,89,146,.16);--shadow-sm:0 8px 24px rgba(50,68,110,.08);
+  --r-xl:34px;--r-lg:26px;--r-md:16px;--r-sm:14px;
+  --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  /* Lucian --ux-* tokens mapped to cap89 */
+  --ux-page:#f8fbff;--ux-surface:#ffffff;--ux-surface-2:#f4f7ff;--ux-surface-3:#e8eefc;
+  --ux-ink:#24324a;--ux-ink-2:#667085;--ux-ink-3:#98a2b3;
+  --ux-line:rgba(36,50,74,.07);--ux-line-2:rgba(36,50,74,.15);
+  --ux-accent:#3b63f6;--ux-accent-2:#38bdf8;--ux-accent-soft:rgba(59,99,246,.12);--ux-accent-ink:#ffffff;
+  --ux-mint:#2bb39a;--ux-warn:#f59e0b;--ux-danger:#e5486b;
+  --ux-glass:rgba(255,255,255,.72);--ux-glass-line:rgba(255,255,255,.95);
+  --ux-shadow:rgba(67,89,146,.16);--ux-shadow-strong:rgba(67,89,146,.32);
+  --ux-grad:linear-gradient(100deg,#3b63f6 0%,#38bdf8 52%,#f59e0b 100%);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);--ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);font-size:16px;line-height:1.7;min-height:100vh;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(255,207,112,.45),transparent 28%),
+    radial-gradient(circle at 88% 14%,rgba(127,216,201,.45),transparent 30%),
+    radial-gradient(circle at 75% 82%,rgba(255,159,181,.28),transparent 28%),
+    linear-gradient(135deg,#f8fbff 0%,#fffdf7 45%,#f8fffc 100%);
+  background-attachment:fixed}
+.blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(40px);opacity:.5;animation:float 8s ease-in-out infinite;pointer-events:none}
+.blob.a{width:220px;height:220px;left:-60px;top:40%;background:#ffcf70}
+.blob.b{width:260px;height:260px;right:-80px;top:8%;background:#7fd8c9;animation-duration:9s}
+@keyframes float{50%{transform:translate(10px,-18px)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.blob,.card{animation:none!important}}
+
+/* .ux base (Lucian) */
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{font-family:var(--font);color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:break-word}
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.ux,.ux *,.ux *::before,.ux *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+/* ---------- layout ---------- */
+header.top{max-width:1000px;margin:0 auto;padding:22px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none}
+.mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:20px;font-weight:800;background:linear-gradient(135deg,#3b63f6,#8e9cff);box-shadow:0 10px 25px rgba(59,99,246,.28)}
+.top a.back{font-size:15px;font-weight:650;color:var(--primary);text-decoration:none}
+.top a.back:hover{color:var(--primary-hover)}
+main{max-width:1000px;margin:0 auto;padding:36px 20px 80px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 15px;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(59,99,246,.14);color:var(--primary);font-size:14px;font-weight:750;box-shadow:var(--shadow-sm)}
+h1{margin:16px 0 6px;font-size:clamp(26px,4.4vw,40px);font-weight:850;letter-spacing:-.028em;line-height:1.25}
+h1 .grad{background:linear-gradient(100deg,#3b63f6 0%,#38bdf8 52%,#f59e0b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0;color:var(--muted)}
+.card{margin-top:26px;background:var(--panel);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--panel-line);border-radius:var(--r-xl);padding:26px;box-shadow:var(--shadow);animation:pageIn .5s ease both}
+.card h2{margin:0 0 4px;font-size:22px;font-weight:750;letter-spacing:-.02em}
+.card .sub{margin:0 0 16px;color:var(--muted);font-size:15px}
+.login-card{max-width:420px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:rgba(255,255,255,.78);border:1px solid var(--hairline);border-radius:var(--r-md);padding:12px 14px;transition:.2s}
+.stat:hover{transform:translateY(-2px)}
+.stat small{display:block;color:var(--muted);font-size:13px}
+.stat b{font-size:24px;font-weight:850;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.search{flex:1;min-width:180px;max-width:300px;height:44px;border-radius:var(--r-sm);border:0;padding:0 16px;background:#fff;box-shadow:inset 0 0 0 1px var(--ux-line-2);font:inherit;font-size:15px;color:var(--ink)}
+.search:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--primary),0 0 0 4px var(--ux-accent-soft)}
+.btn{height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-size:15px;font-weight:650;cursor:pointer;background:rgba(255,255,255,.85);color:var(--primary);box-shadow:inset 0 0 0 1px rgba(59,99,246,.18);transition:.2s}
+.btn:hover{background:#fff;transform:translateY(-1px)}
+.btn:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.msg{min-height:24px;margin:6px 2px 0;font-size:15px;font-weight:600;color:var(--primary)}
+.msg.err{color:var(--ux-danger)}
+.tablewrap{overflow-x:auto;margin-top:6px;border-radius:var(--r-md);background:rgba(255,255,255,.7);border:1px solid var(--hairline)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--hairline);text-align:left}
+th{font-size:13px;font-weight:650;color:var(--muted);background:rgba(244,247,255,.8)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.t{color:var(--muted);white-space:nowrap;font-size:14px}
+td.nm{font-weight:650}
+tr.sel td{background:rgba(59,99,246,.07)}
+tbody tr:last-child td{border-bottom:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--primary);cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:34px 0}
+.danger-zone{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px}
+.dz{flex:1;min-width:260px;background:rgba(255,255,255,.78);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:16px 16px 18px}
+.dz h3{margin:0;font-size:17px;font-weight:700}
+.dz p{margin:2px 0 12px;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 34px}
+@media (max-width:520px){.card{padding:18px;border-radius:var(--r-lg)}.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat b{font-size:20px}}
+
+/* ---------- Lucian #403 (password-only login) ---------- */
+.u403{position:relative;width:100%;display:grid;place-items:start stretch}
+.u403-form{width:100%;max-width:340px;margin:0}
+.u403-f{position:relative;height:52px;border-radius:12px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line-2);transition:box-shadow .2s}
+.u403-f:hover{box-shadow:inset 0 0 0 1px var(--ux-ink-3)}
+.u403-f.is-f{box-shadow:inset 0 0 0 1.5px var(--ux-accent),0 0 0 4px var(--ux-accent-soft)}
+.u403-f.is-err{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ux-danger) 55%,transparent)}
+.u403-f::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:var(--ux-danger);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ux-ease)}
+.u403-f.is-err::after{transform:scaleX(1)}
+.u403-f.is-shake{animation:u403-shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes u403-shake{15%{transform:translateX(-7px)}35%{transform:translateX(6px)}55%{transform:translateX(-4px)}75%{transform:translateX(2px)}}
+.u403-f label{position:absolute;left:15px;top:14px;font-size:14px;color:var(--ux-ink-3);transform-origin:left top;transition:transform .4s var(--ux-spring),color .2s;pointer-events:none}
+.u403-f.is-up label{transform:translateY(-10px) scale(.76);color:var(--ux-ink-2)}
+.u403-f.is-f label{color:var(--ux-accent)}
+.u403-f.is-err label{color:var(--ux-danger)}
+.u403-in{position:absolute;inset:0;width:100%;padding:21px 15px 6px;border:0;border-radius:12px;background:none;outline:none;font-size:14px;color:var(--ux-ink)}
+.u403 .u403-in:focus-visible{outline:none}
+.u403-in[type="password"]{letter-spacing:.14em}
+.u403-pw .u403-in{padding-right:48px}
+.u403-eye{position:absolute;right:8px;top:9px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:9px;background:none;color:var(--ux-ink-3);transition:color .2s,background .2s}
+.u403-eye:hover{color:var(--ux-ink);background:var(--ux-surface-2)}
+.u403 .u403-eye:focus-visible{outline:2px solid var(--ux-accent);outline-offset:-2px}
+.u403-eye svg{width:20px;height:20px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.u403-eye .lid{transform-origin:10px 10px;transform:scaleY(.1);transition:transform .45s var(--ux-spring)}
+.u403-eye .lash{opacity:1;transition:opacity .2s,transform .4s var(--ux-spring);transform-origin:10px 10px}
+.u403-eye[aria-pressed="true"] .lid{transform:none}
+.u403-eye[aria-pressed="true"] .lash{opacity:0;transform:translateY(-3px)}
+.u403-msg{min-height:24px;margin:0;padding:6px 4px 0;font-size:12.5px;font-weight:500;color:var(--ux-danger);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .35s var(--ux-spring)}
+.u403-msg.is-on{opacity:1;transform:none}
+.u403-go{position:relative;display:grid;place-items:center;width:100%;height:48px;margin:6px 0 0;padding:0;border:0;border-radius:14px;background:var(--ux-accent);color:#fff;font-size:15px;font-weight:650;overflow:hidden;transition:width .55s var(--ux-spring),border-radius .45s var(--ux-ease),background .35s,color .35s,transform .4s var(--ux-spring)}
+.u403-go:hover{transform:translateY(-1px);background:var(--primary-hover)}
+.u403-go:active{transform:scale(.97,.94);transition-duration:.55s,.45s,.35s,.35s,.1s}
+.u403 .u403-go:focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.u403-go>*{grid-area:1/1;transition:opacity .2s,transform .4s var(--ux-spring)}
+.u403-go i{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;opacity:0;transform:scale(.5);animation:u403-spin .7s linear infinite}
+.u403-go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.5)}
+.u403-go svg path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .4s var(--ux-ease) .1s}
+@keyframes u403-spin{to{rotate:360deg}}
+.u403-go.is-busy,.u403-go.is-ok{width:48px;border-radius:24px;cursor:default}
+.u403-go.is-busy span,.u403-go.is-ok span{opacity:0;transform:scale(.8)}
+.u403-go.is-busy i{opacity:1;transform:none}
+.u403-go.is-ok{background:var(--ux-mint);color:#fff}
+.u403-go.is-ok svg{opacity:1;transform:none}
+.u403-go.is-ok svg path{stroke-dashoffset:0}
+.u403-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Lucian #416 (tabs, 4 periods; tab list only) ---------- */
+.u416{position:relative;color:var(--ux-ink)}
+.u416-tl{position:relative;display:flex;padding:4px;border-radius:14px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line)}
+.u416-th{position:absolute;top:4px;bottom:4px;left:var(--l,4px);right:var(--r,4px);border-radius:10px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 1px 2px var(--ux-shadow),0 6px 14px -8px var(--ux-shadow-strong);transition:left var(--tl,.5s) cubic-bezier(.3,1.25,.45,1),right var(--tr,.5s) cubic-bezier(.3,1.25,.45,1)}
+.u416-tab{position:relative;z-index:1;width:76px;height:36px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:650;color:var(--ux-ink-3);transition:color .25s}
+.u416-tab:hover{color:var(--ux-ink-2)}
+.u416-tab[aria-selected="true"]{color:var(--ux-accent)}
+.u416-tab:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.u416-th{transition:none!important}}
+
+/* ---------- Lucian #003 (hold to delete) ---------- */
+.u003-row{position:relative;height:56px;width:100%;max-width:300px}
+.u003-btn{--p:0;position:absolute;inset:0;border:0;border-radius:999px;padding:0;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--ux-danger) 12%,var(--ux-surface));color:var(--ux-danger);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ux-danger) 40%,transparent);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .5s var(--ux-spring),opacity .4s var(--ux-ease),width .6s var(--ux-ease)}
+.u003-btn:focus-visible{outline:2px solid var(--ux-danger);outline-offset:4px}
+.u003-btn:disabled{opacity:.4;cursor:default}
+.u003-lab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.u003-lab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.u003-fill{position:absolute;inset:0;background:var(--ux-danger);color:var(--ux-accent-ink);clip-path:inset(0 calc(100% - var(--p) * 100%) 0 0 round 999px)}
+.u003-btn.is-holding{transform:scale(.97);animation:u003-shake .12s linear infinite;animation-play-state:var(--shake,paused)}
+@keyframes u003-shake{0%,100%{translate:0 0}25%{translate:-.6px .3px}75%{translate:.6px -.3px}}
+.u003-btn.is-gone{opacity:0;transform:scale(.9);pointer-events:none}
+.u003-done{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 22px;border-radius:999px;background:var(--ux-ink);color:var(--ux-page);opacity:0;transform:translateY(10px) scale(.96);pointer-events:none;transition:opacity .4s var(--ux-ease),transform .6s var(--ux-spring)}
+.u003-done span{font-size:15px;font-weight:650}
+.u003-done.is-on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<span class="blob a" aria-hidden="true"></span><span class="blob b" aria-hidden="true"></span>
+<header class="top">
+  <a class="brand" href="./"><span class="mark">별</span>별빛 요격대</a>
+  <a class="back" href="./">게임으로 돌아가기 →</a>
+</header>
+<main>
+  <span class="eyebrow">🛠️ ADMIN</span>
+  <h1>점수 기록 관리<br><span class="grad">별빛 요격대 현황판</span></h1>
+  <p class="lead">학생들이 남긴 <strong>게임 기록을 확인하고 정리</strong>합니다.</p>
+
+  <!-- Lucian UX/UI Prompt #403 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#403 -->
+  <section class="card login-card" id="loginCard">
+    <h2>🔐 관리자 확인</h2>
+    <p class="sub">관리자 비밀번호를 입력하세요.</p>
+    <div class="ux u403">
+      <form class="u403-form" novalidate>
+        <div class="u403-f u403-pw"><input class="u403-in" type="password" inputmode="numeric" autocomplete="current-password"><label>비밀번호</label>
+          <button type="button" class="u403-eye" aria-label="비밀번호 보기" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><g class="lid"><path d="M2 10s3-5.2 8-5.2S18 10 18 10s-3 5.2-8 5.2S2 10 2 10z"/><circle cx="10" cy="10" r="2.4"/></g><g class="lash"><path d="M3 10.4c2 2.4 4.4 3.4 7 3.4s5-1 7-3.4M6 13l-1 1.6M10 14v1.8M14 13l1 1.6"/></g></svg></button>
+        </div>
+        <p class="u403-msg" aria-live="polite">비밀번호가 맞지 않아요</p>
+        <button type="submit" class="u403-go"><span>들어가기</span><i aria-hidden="true"></i><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5.5 11.5l4 4L17 7.5"/></svg></button>
+      </form>
+      <p class="u403-live" role="status"></p>
+    </div>
+  </section>
+
+  <section class="card" id="adminCard" hidden>
+    <h2>📋 기록 목록</h2>
+    <p class="sub">기간과 닉네임으로 찾고, 부적절한 기록은 골라서 지울 수 있습니다.</p>
+    <div class="stats">
+      <div class="stat"><small>표시 중</small><b id="cShown">0</b></div>
+      <div class="stat"><small>전체 기록</small><b id="cAll">0</b></div>
+      <div class="stat"><small>선택</small><b id="cSel">0</b></div>
+    </div>
+    <div class="toolbar">
+      <!-- Lucian UX/UI Prompt #416 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#416 -->
+      <div class="ux u416" id="periodTabs">
+        <div class="u416-tl" role="tablist" aria-label="기간">
+          <span class="u416-th" aria-hidden="true"></span>
+          <button class="u416-tab" type="button" role="tab" data-p="all" aria-selected="true">전체</button>
+          <button class="u416-tab" type="button" role="tab" data-p="today" aria-selected="false" tabindex="-1">오늘</button>
+          <button class="u416-tab" type="button" role="tab" data-p="week" aria-selected="false" tabindex="-1">1주일</button>
+          <button class="u416-tab" type="button" role="tab" data-p="month" aria-selected="false" tabindex="-1">1개월</button>
+        </div>
+      </div>
+      <input class="search" id="q" type="search" placeholder="🔎 닉네임 검색" aria-label="닉네임 검색">
+      <button class="btn" id="reload" type="button">새로고침</button>
+    </div>
+    <p class="msg" id="adminMsg" aria-live="polite"></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th><input type="checkbox" id="all" aria-label="보이는 기록 모두 선택"></th><th>시각</th><th>닉네임</th><th class="num">점수</th><th class="num">스테이지</th><th class="num">명중률</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="danger-zone">
+      <div class="dz">
+        <h3>🗑️ 선택한 기록 삭제</h3>
+        <p>버튼을 <strong>길게 누르면</strong> 체크한 기록만 지웁니다.</p>
+        <!-- Lucian UX/UI Prompt #003 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#003 -->
+        <div class="ux u003-row" id="delSel">
+          <button class="u003-btn" type="button" aria-label="길게 눌러 선택한 기록 삭제" disabled>
+            <span class="u003-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7"/></svg>길게 눌러 선택 삭제</span>
+            <span class="u003-lab u003-fill" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7"/></svg>길게 눌러 선택 삭제</span>
+          </button>
+          <div class="u003-done" role="status"><span>삭제하는 중…</span></div>
+        </div>
+      </div>
+      <div class="dz">
+        <h3>♻️ 전체 기록 초기화</h3>
+        <p>모든 기록을 지웁니다. <strong>되돌릴 수 없습니다.</strong></p>
+        <div class="ux u003-row" id="clearAll">
+          <button class="u003-btn" type="button" aria-label="길게 눌러 전체 기록 초기화">
+            <span class="u003-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7"/></svg>길게 눌러 전체 초기화</span>
+            <span class="u003-lab u003-fill" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7"/></svg>길게 눌러 전체 초기화</span>
+          </button>
+          <div class="u003-done" role="status"><span>지우는 중…</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 JP Park · 별빛 요격대 기록 관리 · UI 요소: <a href="https://lucianlabs.dev/uxui-prompt/">Lucian UX/UI Prompt</a> (MIT)</footer>
+
+<script>
+const SCORE_API='https://script.google.com/macros/s/AKfycbxEtaSSuxRlisDaaJRzVzXB8X7WgQzkJSTjoJ0KCuy06H6MyXmlj2j_i1CqH1Bcajednw/exec';
+const $=id=>document.getElementById(id);
+const rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let PW='',records=[],selected=new Set(),period='all';
+
+function call(op,extra){
+  return fetch(SCORE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(Object.assign({action:'admin',pw:PW,op},extra||{}))}).then(r=>r.json());
+}
+function say(text,err){const m=$('adminMsg');m.textContent=text;m.className='msg'+(err?' err':'');}
+
+/* ---------- #403 login, wired to the server ---------- */
+(function(){
+  const root=document.querySelector('.u403');
+  const form=root.querySelector('.u403-form'),f=root.querySelector('.u403-f'),pw=root.querySelector('.u403-in');
+  const eye=root.querySelector('.u403-eye'),go=root.querySelector('.u403-go'),msg=root.querySelector('.u403-msg'),live=root.querySelector('.u403-live');
+  pw.id='u403pw';f.querySelector('label').htmlFor=pw.id;msg.id='u403m';
+  const sync=()=>f.classList.toggle('is-up',f.classList.contains('is-f')||!!pw.value);
+  pw.addEventListener('focus',()=>{f.classList.add('is-f');sync();});
+  pw.addEventListener('blur',()=>{f.classList.remove('is-f');sync();});
+  pw.addEventListener('input',()=>{if(f.classList.contains('is-err')){f.classList.remove('is-err');msg.classList.remove('is-on');pw.removeAttribute('aria-invalid');}sync();});
+  eye.addEventListener('click',()=>{const show=eye.getAttribute('aria-pressed')!=='true';eye.setAttribute('aria-pressed',String(show));pw.type=show?'text':'password';});
+  function fail(text){
+    go.classList.remove('is-busy');go.removeAttribute('aria-busy');
+    f.classList.remove('is-shake');void f.offsetWidth;f.classList.add('is-err','is-shake');
+    pw.setAttribute('aria-invalid','true');pw.setAttribute('aria-describedby',msg.id);
+    msg.textContent=text;msg.classList.add('is-on');pw.focus({preventScroll:true});
+  }
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(go.classList.contains('is-busy')||go.classList.contains('is-ok'))return;
+    if(!pw.value){fail('비밀번호를 입력해 주세요');return;}
+    PW=pw.value;f.classList.remove('is-f');sync();
+    go.classList.add('is-busy');go.setAttribute('aria-busy','true');live.textContent='확인하는 중이에요';
+    call('list').then(j=>{
+      if(!j.ok){fail(j.error||'비밀번호가 맞지 않아요');return;}
+      go.classList.remove('is-busy');go.removeAttribute('aria-busy');go.classList.add('is-ok');live.textContent='들어왔어요';
+      try{sessionStorage.setItem('gal-admin',PW);}catch(_){}
+      setTimeout(()=>show(j),rm?200:700);
+    }).catch(()=>fail('서버에 연결하지 못했어요'));
+  });
+  try{const s=sessionStorage.getItem('gal-admin');if(s){pw.value=s;sync();form.requestSubmit();}}catch(_){}
+})();
+
+function show(j){
+  $('loginCard').hidden=true;$('adminCard').hidden=false;
+  records=j.records||[];selected=new Set([...selected].filter(id=>records.some(r=>r.id===id)));
+  placeThumb(true);render();
+}
+function inPeriod(r,p){
+  if(p==='all')return true;
+  const t=new Date(r.time.replace(' ','T')+':00+09:00').getTime(),now=Date.now();
+  if(p==='today'){const k=d=>new Date(d+9*3600e3).toISOString().slice(0,10);return k(t)===k(now);}
+  return now-t<(p==='week'?7:30)*864e5;
+}
+function visible(){const q=$('q').value.trim().toLowerCase();return records.filter(r=>(!q||r.name.toLowerCase().includes(q))&&inPeriod(r,period));}
+function render(){
+  const list=visible(),body=$('rows');body.textContent='';
+  if(!list.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='🌙 기록이 없습니다';tr.appendChild(td);body.appendChild(tr);}
+  list.forEach(r=>{
+    const tr=document.createElement('tr');if(selected.has(r.id))tr.className='sel';
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=selected.has(r.id);cb.setAttribute('aria-label',r.name+' 기록 선택');
+    cb.addEventListener('change',()=>{cb.checked?selected.add(r.id):selected.delete(r.id);render();});
+    const c0=document.createElement('td');c0.appendChild(cb);tr.appendChild(c0);
+    [[r.time,'t'],[r.name,'nm'],[r.score.toLocaleString(),'num'],[r.stage,'num'],[r.acc+'%','num']].forEach(([v,c])=>{const td=document.createElement('td');td.textContent=v;td.className=c;tr.appendChild(td);});
+    body.appendChild(tr);
+  });
+  $('cShown').textContent=list.length;$('cAll').textContent=records.length;$('cSel').textContent=selected.size;
+  $('delSel').querySelector('.u003-btn').disabled=!selected.size;
+  $('all').checked=list.length>0&&list.every(r=>selected.has(r.id));
+}
+$('q').addEventListener('input',render);
+$('all').addEventListener('change',e=>{visible().forEach(r=>e.target.checked?selected.add(r.id):selected.delete(r.id));render();});
+function run(op,extra,done){
+  say('처리하는 중…');
+  return call(op,extra).then(j=>{
+    if(!j.ok){say(j.error||'실패했습니다.',true);if(j.auth===false){try{sessionStorage.removeItem('gal-admin');}catch(_){}location.reload();}return false;}
+    show(j);say(done||'');return true;
+  }).catch(()=>{say('서버에 연결하지 못했습니다.',true);return false;});
+}
+$('reload').addEventListener('click',()=>run('list',null,'✅ 새로 불러왔습니다.'));
+
+/* ---------- #416 tabs (period filter) ---------- */
+let placeThumb;
+(function(){
+  const root=$('periodTabs'),tl=root.querySelector('.u416-tl'),th=root.querySelector('.u416-th');
+  const tabs=[...root.querySelectorAll('.u416-tab')];let cur=0;
+  function thumb(i,dir){
+    const t=tabs[i],W=tl.clientWidth;
+    th.style.setProperty('--tl',dir>0?'.62s':'.38s');th.style.setProperty('--tr',dir>0?'.38s':'.62s');
+    th.style.setProperty('--l',t.offsetLeft+'px');th.style.setProperty('--r',(W-t.offsetLeft-t.offsetWidth)+'px');
+  }
+  function select(i,focus){
+    if(i!==cur){
+      const d=i>cur?1:-1;
+      tabs.forEach((t,k)=>{t.setAttribute('aria-selected',String(k===i));t.tabIndex=k===i?0:-1;});
+      thumb(i,d);cur=i;period=tabs[i].dataset.p;render();
+    }
+    if(focus)tabs[i].focus({preventScroll:true});
+  }
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>select(i)));
+  tl.addEventListener('keydown',e=>{
+    const n=tabs.length,to=e.key==='ArrowRight'?cur+1:e.key==='ArrowLeft'?cur-1:e.key==='Home'?0:e.key==='End'?n-1:null;
+    if(to===null)return;e.preventDefault();select((to+n)%n,true);
+  });
+  placeThumb=()=>{th.style.transition='none';thumb(cur,1);void th.offsetWidth;th.style.transition='';};
+  addEventListener('resize',placeThumb);
+})();
+
+/* ---------- #003 hold to delete (two instances) ---------- */
+function holdToDelete(root,label,action){
+  const btn=root.querySelector('.u003-btn'),done=root.querySelector('.u003-done'),HOLD=1200;
+  let p=0,raf=0,last=0,holding=false,finished=false;
+  const set=v=>{p=v;btn.style.setProperty('--p',v.toFixed(4));};
+  function tick(now){
+    const dt=now-(last||now);last=now;
+    if(holding)set(Math.min(1,p+dt/HOLD));else set(Math.max(0,p-dt/(HOLD/2.4)));
+    btn.style.setProperty('--shake',holding&&p>.55&&!rm?'running':'paused');
+    if(p>=1&&holding){complete();return;}
+    if(holding||p>0)raf=requestAnimationFrame(tick);else{raf=0;last=0;}
+  }
+  function start(){if(finished||btn.disabled)return;holding=true;btn.classList.add('is-holding');if(!raf){last=0;raf=requestAnimationFrame(tick);}}
+  function stop(){holding=false;btn.classList.remove('is-holding');if(!raf&&p>0)raf=requestAnimationFrame(tick);}
+  function complete(){
+    holding=false;finished=true;raf=0;last=0;
+    btn.classList.remove('is-holding');btn.classList.add('is-gone');btn.setAttribute('tabindex','-1');
+    done.classList.add('is-on');
+    Promise.resolve(action()).finally(()=>setTimeout(()=>{
+      finished=false;set(0);btn.classList.remove('is-gone');btn.removeAttribute('tabindex');done.classList.remove('is-on');
+    },rm?100:500));
+  }
+  btn.addEventListener('pointerdown',e=>{if(e.button===0){btn.setPointerCapture(e.pointerId);start();}});
+  btn.addEventListener('pointerup',stop);btn.addEventListener('pointercancel',stop);btn.addEventListener('lostpointercapture',stop);
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
+  btn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)start();}});
+  btn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop();});
+  btn.addEventListener('blur',stop);
+  btn.addEventListener('click',e=>e.preventDefault());
+}
+holdToDelete($('delSel'),'선택 삭제',()=>{const n=selected.size;return run('delete',{ids:[...selected]},`🗑️ ${n}개 기록을 삭제했습니다.`).then(ok=>{if(ok){selected.clear();render();}});});
+holdToDelete($('clearAll'),'전체 초기화',()=>{selected.clear();return run('clear',null,'♻️ 모든 기록을 지웠습니다.');});
+</script>
+</body>
+</html>

@@ -1,37 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>별빛 요격대</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* Layout: one arcade cabinet screen, centered; touch pad below on phones. Single dark look by choice. */
+/* Page chrome in the cap89 style (pastel page, glass cards); the canvas stays a dark arcade screen. */
 :root{
-  --bg:#05060d; --screen:#000006; --frame:#1b2140; --ink:#dfe6ff; --dim:#7b86b3; --accent:#38c8ff; --hot:#ff4d6d;
-  --f-ui:"Silkscreen", ui-monospace, Menlo, monospace;
-  --f-ko:"Do Hyeon", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  color-scheme:dark;
+  color-scheme:light;
+  --ink:#24324a;--muted:#667085;--primary:#3b63f6;--primary-hover:#254ed8;--sky:#38bdf8;--accent:#ffcf70;--secondary:#7fd8c9;--pink:#ff9fb5;
+  --panel:rgba(255,255,255,.72);--panel-line:rgba(255,255,255,.95);--hairline:rgba(36,50,74,.07);
+  --shadow:0 20px 60px rgba(67,89,146,.16);--shadow-sm:0 8px 24px rgba(50,68,110,.08);
+  --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --screen:#000006;--f-ui:"Silkscreen",ui-monospace,Menlo,monospace;
+  /* Lucian --ux-* tokens mapped to cap89 */
+  --ux-page:#f8fbff;--ux-surface:#ffffff;--ux-surface-2:#f4f7ff;--ux-surface-3:#e8eefc;
+  --ux-ink:#24324a;--ux-ink-2:#667085;--ux-ink-3:#98a2b3;
+  --ux-line:rgba(36,50,74,.07);--ux-line-2:rgba(36,50,74,.15);
+  --ux-accent:#3b63f6;--ux-accent-2:#38bdf8;--ux-accent-soft:rgba(59,99,246,.12);--ux-accent-ink:#ffffff;
+  --ux-mint:#2bb39a;--ux-warn:#f59e0b;--ux-danger:#e5486b;
+  --ux-shadow:rgba(67,89,146,.16);--ux-shadow-strong:rgba(67,89,146,.32);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);--ux-spring:cubic-bezier(.34,1.45,.64,1);
 }
-html,body{height:100%}
-body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:var(--f-ko);-webkit-user-select:none;user-select:none}
-.app{height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;
-  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.bar{width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--f-ui);font-size:11px;color:var(--dim);letter-spacing:.06em}
-.bar .keys{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.bar button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--frame);border-radius:4px;padding:4px 10px;cursor:pointer;flex:none}
-.bar button:focus-visible,.pad button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html,body{height:100%;margin:0}
+body{color:var(--ink);overflow:hidden;font-family:var(--font);-webkit-user-select:none;user-select:none;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(255,207,112,.45),transparent 28%),
+    radial-gradient(circle at 88% 14%,rgba(127,216,201,.45),transparent 30%),
+    radial-gradient(circle at 75% 82%,rgba(255,159,181,.28),transparent 28%),
+    linear-gradient(135deg,#f8fbff 0%,#fffdf7 45%,#f8fffc 100%)}
+.app{height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar{width:100%;max-width:560px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 8px;border-radius:999px;
+  background:rgba(255,255,255,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--panel-line);box-shadow:var(--shadow-sm)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;white-space:nowrap;flex:none}
+.mark{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;background:linear-gradient(135deg,#3b63f6,#8e9cff);box-shadow:0 8px 18px rgba(59,99,246,.28)}
+.bar .keys{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--muted)}
+.bar .btns{display:flex;gap:6px;flex:none}
+.bar button{font:inherit;font-size:14px;font-weight:650;color:var(--primary);background:rgba(255,255,255,.9);border:0;border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(59,99,246,.18);transition:.2s}
+.bar button:hover{background:#fff;transform:translateY(-1px)}
+.bar button.primary{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(59,99,246,.28)}
+.bar button.primary:hover{background:var(--primary-hover)}
+.bar button:focus-visible,.pad button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
-canvas{display:block;background:var(--screen);border-radius:6px;box-shadow:0 0 0 1px var(--frame),0 0 48px rgba(56,200,255,.08);touch-action:none}
+canvas{display:block;background:var(--screen);border-radius:22px;box-shadow:0 0 0 6px rgba(255,255,255,.85),var(--shadow);touch-action:none}
 .pad{display:none;width:100%;max-width:440px;gap:10px;justify-content:space-between;align-items:center;padding-bottom:4px}
 .pad .dir{display:flex;gap:10px}
-.pad button{width:72px;height:64px;border-radius:14px;border:1px solid var(--frame);background:#0d1124;color:var(--ink);font-family:var(--f-ui);font-size:20px;touch-action:none;-webkit-tap-highlight-color:transparent}
-.pad button.fire{width:120px;background:#2a0f1a;border-color:#5c1d33;color:#ffb3c2;font-size:16px;letter-spacing:.1em}
-.pad button.on{filter:brightness(1.6)}
+.pad button{width:72px;height:64px;border-radius:20px;border:1px solid var(--panel-line);background:rgba(255,255,255,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--primary);font-size:20px;font-weight:800;box-shadow:var(--shadow-sm);touch-action:none;-webkit-tap-highlight-color:transparent}
+.pad button.fire{width:120px;border:0;background:linear-gradient(135deg,#ff7a95,#e5486b);color:#fff;font-size:17px;letter-spacing:.08em;box-shadow:0 10px 24px rgba(229,72,107,.32)}
+.pad button.on{transform:scale(.95);filter:brightness(1.08)}
 @media (pointer:coarse){.pad{display:flex}.bar .keys{display:none}}
+@media (max-width:420px){.brand span:last-child{display:none}}
+
+/* online records: name entry + leaderboard (glass cards) */
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.modal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(36,50,74,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal[hidden]{display:none}
+.panel{width:100%;max-width:380px;max-height:100%;overflow:auto;box-sizing:border-box;background:rgba(255,255,255,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--panel-line);border-radius:30px;padding:22px;box-shadow:var(--shadow);animation:pageIn .4s ease both}
+.panel .eyebrow{font-size:12px;font-weight:750;letter-spacing:.08em;color:var(--primary);margin:0}
+.panel h2{margin:2px 0 12px;font-weight:850;font-size:24px;letter-spacing:-.028em;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.panel .sub{display:block;margin:0 0 6px;color:var(--muted);font-size:14px;font-weight:600}
+.panel button{font:inherit;font-size:15px;font-weight:650;border-radius:999px;padding:10px 18px;cursor:pointer;border:0;background:rgba(255,255,255,.9);color:var(--primary);box-shadow:inset 0 0 0 1px rgba(59,99,246,.18);transition:.2s}
+.panel button:hover{background:#fff;transform:translateY(-1px)}
+.panel button.primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(59,99,246,.28)}
+.panel button.primary:hover{background:var(--primary-hover)}
+.panel button:disabled{opacity:.5;cursor:default;transform:none}
+.panel button:focus-visible,.panel input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.panel .x{font-size:13px;padding:6px 12px}
+.panel input{width:100%;box-sizing:border-box;font:inherit;font-size:20px;font-weight:650;color:var(--ink);background:#fff;border:0;border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--ux-line-2);-webkit-user-select:text;user-select:text;transition:box-shadow .2s}
+.panel input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--primary),0 0 0 4px var(--ux-accent-soft)}
+.panel .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+/* arcade-style 3-letter initials */
+.initials{display:flex;justify-content:center;gap:12px;margin:8px 0 2px}
+.slot{display:flex;flex-direction:column;align-items:center;gap:6px}
+.panel .slot .up,.panel .slot .dn{width:64px;padding:4px 0;font-size:13px;border-radius:12px;color:var(--muted)}
+.panel .slot .ch{width:64px;height:76px;padding:0;border-radius:18px;background:#000006;color:#ffd84a;font-family:var(--f-ui);font-size:40px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 24px rgba(36,50,74,.22)}
+.panel .slot .ch:hover{background:#000006;transform:none}
+.panel .slot .ch.cur{box-shadow:0 0 0 3px var(--primary),0 0 0 7px var(--ux-accent-soft),0 10px 24px rgba(36,50,74,.22);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{color:#7a6a2a}}
+@media (prefers-reduced-motion:reduce){.panel .slot .ch.cur{animation:none}}
+.rank td.nm,.rank td.nm{font-family:var(--f-ui);font-size:15px;letter-spacing:.12em}
+.panel .msg{min-height:22px;margin:10px 0 0;font-size:14px;font-weight:600;color:var(--primary)}
+.panel .msg.err{color:var(--ux-danger)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.stat span{background:rgba(255,255,255,.8);border:1px solid var(--hairline);border-radius:16px;padding:8px 10px;font-size:12.5px;color:var(--muted)}
+.stat b{display:block;font-size:19px;font-weight:850;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.rank{width:100%;border-collapse:collapse;font-size:15px}
+.rank td{padding:8px 4px;border-bottom:1px solid var(--hairline)}
+.rank tr:last-child td{border-bottom:0}
+.rank td.n{width:30px;font-weight:850;color:var(--muted);text-align:center}
+.rank tr:nth-child(1) td.n::before{content:"🥇"}.rank tr:nth-child(2) td.n::before{content:"🥈"}.rank tr:nth-child(3) td.n::before{content:"🥉"}
+.rank tr:nth-child(-n+3) td.n{font-size:0}.rank tr:nth-child(-n+3) td.n::before{font-size:18px}
+.rank td.nm{font-weight:650}
+.rank td.s{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.rank td.m{text-align:right;width:74px;font-size:12.5px;color:var(--muted)}
+.rank tr.me td{color:var(--primary)}
+.rankwrap{border-radius:18px;background:rgba(255,255,255,.75);border:1px solid var(--hairline);padding:2px 10px}
+.empty{padding:26px 0;text-align:center;color:var(--muted)}
+.foot{margin-top:10px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between}
+
+/* .ux base (Lucian) */
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{font-family:var(--font);color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ux,.ux *,.ux *::before,.ux *::after,.panel{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+/* Lucian #416 tabs (tab list only, 4 periods) */
+.u416{position:relative;margin:0 0 12px;color:var(--ux-ink)}
+.u416-tl{position:relative;display:flex;padding:4px;border-radius:14px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line)}
+.u416-th{position:absolute;top:4px;bottom:4px;left:var(--l,4px);right:var(--r,4px);border-radius:10px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 1px 2px var(--ux-shadow),0 6px 14px -8px var(--ux-shadow-strong);transition:left var(--tl,.5s) cubic-bezier(.3,1.25,.45,1),right var(--tr,.5s) cubic-bezier(.3,1.25,.45,1)}
+.panel .u416-tab{position:relative;z-index:1;flex:1;height:36px;padding:0;border:0;border-radius:10px;background:none;box-shadow:none;font-size:14px;font-weight:650;color:var(--ux-ink-3);transition:color .25s}
+.panel .u416-tab:hover{color:var(--ux-ink-2);transform:none;background:none}
+.panel .u416-tab[aria-selected="true"]{color:var(--ux-accent)}
+.u416-tab:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.u416-th{transition:none!important}}
 </style>
+</head>
+<body>
 
 <div class="app">
   <div class="bar">
+    <span class="brand"><span class="mark">별</span><span>별빛 요격대</span></span>
     <span class="keys">← → 이동 · SPACE 발사 · P 일시정지 · M 소리</span>
-    <button id="muteBtn" type="button" aria-pressed="false">소리 켜짐</button>
+    <span class="btns">
+      <button id="boardBtn" class="primary" type="button" hidden>🏆 순위표</button>
+      <button id="muteBtn" type="button" aria-pressed="false">소리 켜짐</button>
+    </span>
   </div>
   <div class="stage" id="wrap"><canvas id="game" aria-label="별빛 요격대 게임 화면"></canvas></div>
   <div class="pad" aria-hidden="false">
@@ -40,6 +139,44 @@ canvas{display:block;background:var(--screen);border-radius:6px;box-shadow:0 0 0
       <button id="bR" type="button" aria-label="오른쪽">▶</button>
     </div>
     <button id="bF" class="fire" type="button" aria-label="발사">FIRE</button>
+  </div>
+</div>
+
+<div class="modal" id="entryModal" hidden role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <form class="panel" id="entryForm" autocomplete="off">
+    <p class="eyebrow">GAME OVER</p>
+    <h2 id="entryTitle">✨ 기록 남기기</h2>
+    <div class="stat"><span>점수<b id="eScore">0</b></span><span>스테이지<b id="eStage">1</b></span><span>명중률<b id="eAcc">0%</b></span></div>
+    <p class="sub" id="eHelp">이니셜 3글자를 고르세요 · 키보드로 바로 입력하거나 ▲▼ 로 바꿉니다</p>
+    <div class="initials" role="group" aria-labelledby="eHelp">
+      <div class="slot"><button type="button" class="up" aria-label="첫째 글자 다음">▲</button><button type="button" class="ch" data-i="0" aria-label="첫째 글자">A</button><button type="button" class="dn" aria-label="첫째 글자 이전">▼</button></div>
+      <div class="slot"><button type="button" class="up" aria-label="둘째 글자 다음">▲</button><button type="button" class="ch" data-i="1" aria-label="둘째 글자">A</button><button type="button" class="dn" aria-label="둘째 글자 이전">▼</button></div>
+      <div class="slot"><button type="button" class="up" aria-label="셋째 글자 다음">▲</button><button type="button" class="ch" data-i="2" aria-label="셋째 글자">A</button><button type="button" class="dn" aria-label="셋째 글자 이전">▼</button></div>
+    </div>
+    <p class="msg" id="eMsg" aria-live="polite"></p>
+    <div class="row">
+      <button type="button" id="eSkip">건너뛰기</button>
+      <button type="submit" class="primary" id="eSave">기록하기</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="boardModal" hidden role="dialog" aria-modal="true" aria-labelledby="boardTitle">
+  <div class="panel">
+    <p class="eyebrow">LEADERBOARD</p>
+    <h2 id="boardTitle">🏆 현황판 <button type="button" class="x" id="boardClose">닫기</button></h2>
+    <!-- Lucian UX/UI Prompt #416 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#416 -->
+    <div class="ux u416">
+      <div class="u416-tl" role="tablist" aria-label="기간">
+        <span class="u416-th" aria-hidden="true"></span>
+        <button class="u416-tab" type="button" role="tab" data-p="today" aria-selected="true">오늘</button>
+        <button class="u416-tab" type="button" role="tab" data-p="week" aria-selected="false" tabindex="-1">1주일</button>
+        <button class="u416-tab" type="button" role="tab" data-p="month" aria-selected="false" tabindex="-1">1개월</button>
+        <button class="u416-tab" type="button" role="tab" data-p="all" aria-selected="false" tabindex="-1">전체</button>
+      </div>
+    </div>
+    <div class="rankwrap"><table class="rank"><tbody id="boardBody"></tbody></table></div>
+    <div class="foot"><span id="boardCount"></span><span id="boardTime"></span></div>
   </div>
 </div>
 
@@ -139,6 +276,10 @@ const keys={left:false,right:false,fire:false};
 let fireReq=false;
 const KEYMAP={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'fire',KeyZ:'fire',KeyJ:'fire'};
 addEventListener('keydown',e=>{
+  if(modalOpen()){
+    if(e.code==='Escape'){if(!boardModal.hidden)closeBoard();else closeEntry();}
+    return;
+  }
   audio();
   if(KEYMAP[e.code]){keys[KEYMAP[e.code]]=true;e.preventDefault();if(KEYMAP[e.code]==='fire'&&!e.repeat)fireReq=true;}
   if(e.code==='Enter'||(e.code==='Space'&&S.mode!=='play'))startPressed();
@@ -169,15 +310,126 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const angNorm=a=>Math.atan2(Math.sin(a),Math.cos(a));
 
 function startPressed(){
+  if(modalOpen())return;
   if(S.mode==='title'||(S.mode==='over'&&S.overT<=0)){audio();newGame();}
 }
 function togglePause(){if(S.mode==='play')S.paused=!S.paused;}
 function newGame(){
-  Object.assign(S,{mode:'play',score:0,lives:3,stage:1,shots:0,hits:0,paused:false,clearT:0,clearing:false,nextLife:20000,shake:0,bonus:false,cap:null,rescue:null,perfect:false});
+  Object.assign(S,{mode:'play',score:0,lives:3,stage:1,shots:0,hits:0,paused:false,clearT:0,clearing:false,nextLife:20000,shake:0,bonus:false,cap:null,rescue:null,perfect:false,entryShown:false,rankMsg:'',idle:0});
   Object.assign(player,{x:W/2,alive:true,inv:1.5,cool:0,respawn:0,dual:false});
   bullets=[];ebullets=[];parts=[];pops=[];
   setupWave();
 }
+
+/* ---------- online records (Google Apps Script web app) ---------- */
+const SCORE_API='https://script.google.com/macros/s/AKfycbxEtaSSuxRlisDaaJRzVzXB8X7WgQzkJSTjoJ0KCuy06H6MyXmlj2j_i1CqH1Bcajednw/exec'; // 앱스 스크립트 웹 앱 주소(…/exec). 비어 있으면 온라인 기록 기능을 숨깁니다.
+const PERIODS={today:'오늘',week:'1주일',month:'1개월',all:'전체'};
+let BOARD=null,boardTab='today',myName='';
+try{myName=localStorage.getItem('si-ini')||'';}catch(e){}
+const $=id=>document.getElementById(id);
+const entryModal=$('entryModal'),boardModal=$('boardModal'),boardBtn=$('boardBtn');
+function modalOpen(){return !entryModal.hidden||!boardModal.hidden;}
+function applyBoard(j){if(j&&j.ok&&j.boards){BOARD=j;renderBoard();}}
+function loadBoard(){
+  if(!SCORE_API)return Promise.resolve();
+  return fetch(SCORE_API).then(r=>r.json()).then(applyBoard).catch(()=>{});
+}
+function renderBoard(){
+  const body=$('boardBody');body.textContent='';
+  boardTabs.forEach(b=>{const on=b.dataset.p===boardTab;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});
+  if(!BOARD){body.innerHTML='<tr><td class="empty">불러오는 중…</td></tr>';return;}
+  const list=BOARD.boards[boardTab]||[];
+  if(!list.length){body.innerHTML='<tr><td class="empty">아직 기록이 없습니다</td></tr>';}
+  list.forEach((r,i)=>{
+    const tr=document.createElement('tr');if(myName&&r.name===myName)tr.className='me';
+    [[i+1,'n'],[r.name,'nm'],[r.score.toLocaleString(),'s'],[`ST${r.stage} · ${r.date}`,'m']].forEach(([v,c])=>{const td=document.createElement('td');td.textContent=v;if(c)td.className=c;tr.appendChild(td);});
+    body.appendChild(tr);
+  });
+  $('boardCount').textContent=`${PERIODS[boardTab]} 플레이 ${(BOARD.counts&&BOARD.counts[boardTab])||0}회`;
+  $('boardTime').textContent=BOARD.updated?`${BOARD.updated} 기준`:'';
+}
+function openBoard(){
+  if(S.mode==='play')S.paused=true;
+  keys.left=keys.right=keys.fire=false;
+  boardModal.hidden=false;renderBoard();moveThumb(0,true);loadBoard();$('boardClose').focus();
+}
+function closeBoard(){boardModal.hidden=true;boardBtn.blur();}
+boardBtn.addEventListener('click',openBoard);
+$('boardClose').addEventListener('click',closeBoard);
+boardModal.addEventListener('pointerdown',e=>{if(e.target===boardModal)closeBoard();});
+/* Lucian #416: the thumb's leading edge moves first, the trailing edge follows (jelly slide) */
+const boardTabs=[...boardModal.querySelectorAll('.u416-tab')],tabList=boardModal.querySelector('.u416-tl'),tabThumb=boardModal.querySelector('.u416-th');
+function moveThumb(dir,instant){
+  const t=boardTabs.find(b=>b.dataset.p===boardTab),W=tabList.clientWidth;
+  if(instant)tabThumb.style.transition='none';
+  tabThumb.style.setProperty('--tl',dir>0?'.62s':'.38s');tabThumb.style.setProperty('--tr',dir>0?'.38s':'.62s');
+  tabThumb.style.setProperty('--l',t.offsetLeft+'px');tabThumb.style.setProperty('--r',(W-t.offsetLeft-t.offsetWidth)+'px');
+  if(instant){void tabThumb.offsetWidth;tabThumb.style.transition='';}
+}
+function selectTab(i,focus){
+  const cur=boardTabs.findIndex(b=>b.dataset.p===boardTab);
+  if(i!==cur){boardTab=boardTabs[i].dataset.p;renderBoard();moveThumb(i>cur?1:-1);}
+  if(focus)boardTabs[i].focus({preventScroll:true});
+}
+boardTabs.forEach((b,i)=>b.addEventListener('click',()=>selectTab(i)));
+tabList.addEventListener('keydown',e=>{
+  const n=boardTabs.length,cur=boardTabs.findIndex(b=>b.dataset.p===boardTab);
+  const to=e.key==='ArrowRight'?cur+1:e.key==='ArrowLeft'?cur-1:e.key==='Home'?0:e.key==='End'?n-1:null;
+  if(to===null)return;e.preventDefault();selectTab((to+n)%n,true);
+});
+
+/* arcade-style initials: three letters A-Z */
+const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const chBtns=[...entryModal.querySelectorAll('.ch')];
+let ini=['A','A','A'],slotCur=0;
+function drawIni(){chBtns.forEach((b,i)=>{b.textContent=ini[i];b.classList.toggle('cur',i===slotCur);b.setAttribute('aria-label',`${i+1}번째 글자 ${ini[i]}`);});}
+function bump(i,d){ini[i]=AZ[(AZ.indexOf(ini[i])+d+26)%26];slotCur=i;drawIni();if(d)tone(660+AZ.indexOf(ini[i])*12,660,0.04,'square',0.03);}
+entryModal.querySelectorAll('.slot').forEach((s,i)=>{
+  s.querySelector('.up').addEventListener('click',()=>bump(i,1));
+  s.querySelector('.dn').addEventListener('click',()=>bump(i,-1));
+  s.querySelector('.ch').addEventListener('click',()=>{slotCur=i;drawIni();});
+});
+entryModal.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('#eSkip'))return;
+  const k=e.key;
+  if(/^[a-z]$/i.test(k)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();ini[slotCur]=k.toUpperCase();tone(880,880,0.04,'square',0.03);slotCur=Math.min(2,slotCur+1);drawIni();chBtns[slotCur].focus();}
+  else if(k==='ArrowUp'){e.preventDefault();bump(slotCur,1);}
+  else if(k==='ArrowDown'){e.preventDefault();bump(slotCur,-1);}
+  else if(k==='ArrowLeft'){e.preventDefault();slotCur=Math.max(0,slotCur-1);drawIni();chBtns[slotCur].focus();}
+  else if(k==='ArrowRight'){e.preventDefault();slotCur=Math.min(2,slotCur+1);drawIni();chBtns[slotCur].focus();}
+  else if(k==='Backspace'){e.preventDefault();slotCur=Math.max(0,slotCur-1);drawIni();chBtns[slotCur].focus();}
+  else if(k==='Enter'&&!e.target.closest('#eSave')){e.preventDefault();$('entryForm').requestSubmit();}
+});
+function openEntry(){
+  keys.left=keys.right=keys.fire=false;
+  $('eScore').textContent=S.score.toLocaleString();$('eStage').textContent=S.stage;
+  $('eAcc').textContent=(S.shots?(S.hits/S.shots*100).toFixed(1):'0.0')+'%';
+  $('eMsg').textContent='';$('eMsg').className='msg';
+  $('eSave').disabled=false;
+  ini=/^[A-Z]{3}$/.test(myName)?myName.split(''):['A','A','A'];slotCur=0;drawIni();
+  entryModal.hidden=false;chBtns[0].focus();
+}
+function closeEntry(){entryModal.hidden=true;S.idle=0;}
+$('eSkip').addEventListener('click',closeEntry);
+$('entryForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=ini.join('');
+  const msg=$('eMsg');
+  myName=name;try{localStorage.setItem('si-ini',name);}catch(err){}
+  $('eSave').disabled=true;msg.className='msg';msg.textContent='기록하는 중…';
+  fetch(SCORE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({name,score:S.score,stage:S.stage,shots:S.shots,hits:S.hits})})
+    .then(r=>r.json()).then(j=>{
+      if(!j.ok)throw new Error(j.error||'기록하지 못했습니다.');
+      applyBoard(j);
+      S.rankMsg=`오늘 ${j.rank.today}위 · 전체 ${j.rank.all}위`;
+      closeEntry();
+    }).catch(err=>{
+      msg.className='msg err';msg.textContent=(err&&err.message&&!/fetch|JSON/i.test(err.message))?err.message:'연결에 실패했습니다. 다시 시도해 주세요.';
+      $('eSave').disabled=false;
+    });
+});
+if(SCORE_API){boardBtn.hidden=false;loadBoard();setInterval(()=>{if(S.mode!=='play')loadBoard();},60000);}
 
 /* Entry flight paths, as screen fractions, written for a group coming from the left; side +1 mirrors them. */
 const ENTRY={
@@ -383,7 +635,13 @@ function update(dt){
   S.t+=dt;
   for(const s of stars){s.y+=(18+s.z*70)*dt*(S.mode==='play'?1:0.6);if(s.y>H){s.y=-2;s.x=Math.random()*W;}}
   if(S.mode==='title'){return;}
-  if(S.mode==='over'){S.overT-=dt;updateFx(dt);return;}
+  if(S.mode==='over'){
+    S.overT-=dt;updateFx(dt);
+    if(S.overT<=0&&!S.entryShown&&SCORE_API&&S.score>0){S.entryShown=true;openEntry();}
+    // left alone on the game-over screen: go back to the title so the rankings show
+    if(S.overT<=0&&!modalOpen()&&(S.idle+=dt)>15){S.mode='title';S.t=0;}
+    return;
+  }
 
   S.banner=Math.max(0,S.banner-dt);S.shake=Math.max(0,S.shake-dt);
 
@@ -679,6 +937,11 @@ function drawTitle(){
   text('STARLIGHT INTERCEPTOR',W/2,118,{size:10,color:'#7b86b3'});
   text('별빛 요격대',W/2,160,{size:52,color:'#eaf2ff',font:'ko'});
   ctx.fillStyle='#38c8ff';ctx.fillRect(W/2-80,194,160,2);
+  // attract mode: the intro page alternates with today's and the all-time TOP 10
+  const pages=['intro'];
+  if(BOARD){if(BOARD.boards.today.length)pages.push('today');if(BOARD.boards.all.length)pages.push('all');}
+  const page=pages[Math.floor(S.t/7)%pages.length];
+  if(page!=='intro'){drawTitleRank(page,pulse);return;}
   const rows=[['warden','150','400'],['lancer','80','160'],['scout','50','100']];
   text('편대 점수',W/2,236,{size:16,color:'#ffd84a',font:'ko'});
   text('대기',W/2+40,262,{size:13,color:'#7b86b3',font:'ko'});
@@ -699,6 +962,22 @@ function drawTitle(){
   text('4스테이지마다 보너스 라운드 · 전부 맞히면 10,000점',W/2,588,{size:13,color:'#7b86b3',font:'ko'});
   text(`HIGH ${String(hi).padStart(6,'0')}`,W/2,620,{size:10,color:'#7b86b3'});
 }
+function drawTitleRank(p,pulse){
+  const list=BOARD.boards[p].slice(0,10);
+  text(p==='today'?'오늘의 TOP 10':'명예의 전당 TOP 10',W/2,226,{size:20,color:'#ffd84a',font:'ko'});
+  const medal=['#ffd84a','#dfe6ff','#ff8a3d'];
+  list.forEach((r,i)=>{
+    const y=262+i*24,me=myName&&r.name===myName;
+    text(String(i+1).padStart(2,' '),W/2-120,y,{size:11,color:medal[i]||'#7b86b3',align:'right'});
+    text(r.name,W/2-96,y,{size:16,color:me?'#ffd84a':'#dfe6ff',align:'left'});
+    text(String(r.score).padStart(6,'0'),W/2+124,y,{size:12,color:me?'#ffd84a':(medal[i]||'#dfe6ff'),align:'right'});
+  });
+  ctx.globalAlpha=0.35+0.65*pulse;
+  text('PRESS ENTER',W/2,520,{size:14,color:'#38c8ff'});
+  ctx.globalAlpha=1;
+  text('또는 화면을 눌러 시작 · 위의 순위표 버튼으로 전체 현황',W/2,548,{size:13,color:'#7b86b3',font:'ko'});
+  text(`HIGH ${String(hi).padStart(6,'0')}`,W/2,620,{size:10,color:'#7b86b3'});
+}
 function drawOver(){
   ctx.fillStyle='rgba(0,0,6,.55)';ctx.fillRect(0,0,W,H);
   text('GAME OVER',W/2,H*0.36,{size:24,color:'#ff4d6d'});
@@ -706,6 +985,7 @@ function drawOver(){
   const lines=[['발사',S.shots],['명중',S.hits],['명중률',acc+'%'],['도달 스테이지',S.stage],['점수',S.score]];
   lines.forEach((l,i)=>{const y=H*0.44+i*26;text(l[0],W/2-80,y,{size:16,align:'left',font:'ko',color:'#7b86b3'});text(String(l[1]),W/2+80,y,{size:12,align:'right'});});
   if(S.score>0&&S.score>=hi)text('최고 기록 갱신',W/2,H*0.44+5*26+10,{size:17,color:'#ffd84a',font:'ko'});
+  if(S.rankMsg)text(S.rankMsg,W/2,H*0.44+5*26+36,{size:17,color:'#3fe0c0',font:'ko'});
   if(S.overT<=0){ctx.globalAlpha=0.4+0.6*(0.5+0.5*Math.sin(S.t*3));text('ENTER / 화면 터치로 다시 시작',W/2,H*0.8,{size:15,color:'#38c8ff',font:'ko'});ctx.globalAlpha=1;}
 }
 
@@ -722,3 +1002,5 @@ if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('12px S
 requestAnimationFrame(frame);
 })();
 </script>
+</body>
+</html>
