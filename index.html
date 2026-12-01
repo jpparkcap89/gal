@@ -664,7 +664,7 @@ function update(dt){
     const limit=player.dual?7:4;
     if((keys.fire||fireReq)&&player.cool<=0&&bullets.length<limit){
       for(const x of shipXs()){bullets.push({x,y:player.y-18});S.shots++;}
-      player.cool=0.16;sfx.shoot();fireReq=false;
+      player.cool=0.24;sfx.shoot(); /* fire interval: 0.24s = about 4 shots/s (was 0.16s) */fireReq=false;
     }
     if(!keys.fire&&player.cool<=0&&bullets.length>=limit)fireReq=false;
   }else{
@@ -674,7 +674,7 @@ function update(dt){
       else if(!enemies.some(e=>(e.state==='dive')&&e.y>H*0.55)){player.alive=true;player.x=W/2;player.inv=2;}
     }
   }
-  for(const b of bullets)b.y-=360*dt; // player shot speed (was 540)
+  for(const b of bullets)b.y-=540*dt;
   bullets=bullets.filter(b=>b.y>-12);
 
   // enemies
