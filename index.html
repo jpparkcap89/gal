@@ -674,7 +674,7 @@ function update(dt){
       else if(!enemies.some(e=>(e.state==='dive')&&e.y>H*0.55)){player.alive=true;player.x=W/2;player.inv=2;}
     }
   }
-  for(const b of bullets)b.y-=540*dt;
+  for(const b of bullets)b.y-=360*dt; // player shot speed (was 540)
   bullets=bullets.filter(b=>b.y>-12);
 
   // enemies
